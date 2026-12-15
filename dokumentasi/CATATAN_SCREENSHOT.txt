@@ -1,0 +1,13 @@
+Simpan screenshot proses pengerjaan di folder ini.
+
+Saran screenshot:
+1. Overpass Turbo saat query dijalankan.
+2. GeoJSON yang telah diunduh.
+3. Struktur folder proyek di VS Code.
+4. Source code index.html, style.css, script.js.
+5. Halaman utama EduMap.
+6. Peta dengan marker sekolah.
+7. Popup informasi sekolah.
+8. Filter kategori.
+9. Hasil pencarian.
+10. Tampilan aplikasi di HP.
