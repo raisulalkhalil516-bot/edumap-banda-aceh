@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EduMap Banda Aceh - WebGIS persebaran fasilitas pendidikan.">
+  <title>EduMap Banda Aceh | WebGIS Pendidikan</title>
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="preconnect" href="https://tile.openstreetmap.org">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="EduMap beranda">
+      <span class="brand-icon">E</span>
+      <span><strong>EduMap</strong><small>BANDA ACEH</small></span>
+    </a>
+    <div class="topbar-right">
+      <span class="live-dot"></span><span class="topbar-label">Peta fasilitas pendidikan</span>
+      <button id="locateBtn" class="button button-light" type="button">◎ Lokasi saya</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">SISTEM INFORMASI GEOGRAFIS</p>
+        <h1>Persebaran Fasilitas Pendidikan</h1>
+        <p class="subtitle">Jelajahi lokasi dan informasi sekolah di Kota Banda Aceh melalui peta interaktif.</p>
+      </div>
+      <div class="area-pill"><span>⌖</span> Kota Banda Aceh, Aceh</div>
+    </section>
+
+    <section class="stats" aria-label="Statistik sekolah">
+      <article class="stat-card total-card">
+        <span class="stat-label">Total sekolah terlihat</span>
+        <strong id="totalCount">0</strong>
+        <span class="stat-note">Sesuai data yang dimuat</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">SD / MI</span>
+        <strong id="sdCount">0</strong>
+        <span class="stat-note">Pendidikan dasar</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">SMP / MTs</span>
+        <strong id="smpCount">0</strong>
+        <span class="stat-note">Pendidikan menengah pertama</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">SMA / SMK / MA</span>
+        <strong id="smaCount">0</strong>
+        <span class="stat-note">Pendidikan menengah atas</span>
+      </article>
+    </section>
+
+    <section class="workspace">
+      <aside class="sidebar">
+        <div class="panel-heading">
+          <div><p class="eyebrow">JELAJAHI DATA</p><h2>Daftar sekolah</h2></div>
+          <span id="resultCount" class="count-badge">0 hasil</span>
+        </div>
+
+        <label class="search-box" for="searchInput">
+          <span>⌕</span>
+          <input id="searchInput" type="search" placeholder="Cari nama sekolah..." autocomplete="off">
+        </label>
+
+        <div class="filter-block">
+          <span class="filter-title">Kategori pendidikan</span>
+          <div class="filter-list">
+            <label><input type="checkbox" class="category-filter" value="SD" checked><span class="filter-dot sd"></span> SD / MI</label>
+            <label><input type="checkbox" class="category-filter" value="SMP" checked><span class="filter-dot smp"></span> SMP / MTs</label>
+            <label><input type="checkbox" class="category-filter" value="SMA" checked><span class="filter-dot sma"></span> SMA / MA</label>
+            <label><input type="checkbox" class="category-filter" value="SMK" checked><span class="filter-dot smk"></span> SMK</label>
+            <label><input type="checkbox" class="category-filter" value="LAINNYA" checked><span class="filter-dot other"></span> Lainnya / belum diketahui</label>
+          </div>
+        </div>
+
+        <div class="list-heading"><span>Lokasi sekolah</span><button id="resetBtn" type="button">Reset</button></div>
+        <div id="schoolList" class="school-list">
+          <div class="empty-state">Memuat data sekolah...</div>
+        </div>
+        <p class="sidebar-footnote">Pilih sekolah untuk melihat lokasinya pada peta.</p>
+      </aside>
+
+      <section class="map-panel">
+        <div class="map-toolbar">
+          <div><strong>Peta persebaran</strong><span> · Kota Banda Aceh</span></div>
+          <button id="zoomAreaBtn" type="button" class="button button-light">Lihat seluruh wilayah</button>
+        </div>
+        <div id="map" role="application" aria-label="Peta interaktif lokasi sekolah"></div>
+        <div class="map-legend">
+          <strong>Legenda</strong>
+          <span><i class="legend-dot sd"></i>SD</span>
+          <span><i class="legend-dot smp"></i>SMP</span>
+          <span><i class="legend-dot sma"></i>SMA</span>
+          <span><i class="legend-dot smk"></i>SMK</span>
+          <span><i class="legend-dot other"></i>Lainnya</span>
+        </div>
+      </section>
+    </section>
+
+    <section class="notice" id="dataNotice">
+      <strong>Catatan data:</strong> Data sekolah dibaca dari <code>data/sekolah.geojson</code>.
+      Periksa kembali nama, kategori, koordinat, dan kelengkapan data sebelum digunakan dalam laporan.
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>EduMap Banda Aceh · Proyek UAS Sistem Informasi Geografis</span>
+    <span>Peta © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</span>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="script.js"></script>
+</body>
+</html>
