@@ -1,5 +1,4 @@
 Simpan screenshot proses pengerjaan di folder ini.
-
 Saran screenshot:
 1. Overpass Turbo saat query dijalankan.
 2. GeoJSON yang telah diunduh.
